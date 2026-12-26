@@ -8,6 +8,7 @@
 
 | 文件 | 内容 | 原始地址 |
 | --- | --- | --- |
+| `Surge/AppleIntelligence.list` | Apple 私有云计算、扩展、Siri 与搜索 | [AppleIntelligence.list](https://raw.githubusercontent.com/E2ich0/proxy-rules/main/Surge/AppleIntelligence.list) |
 | `Surge/AI.list` | ChatGPT / Codex、Claude、Gemini / AI Studio / Gemini CLI、NotebookLM / Gemini Notebook、Grok 核心域名；[用法、来源、许可与边界](AI.md) | [AI.list](https://raw.githubusercontent.com/E2ich0/proxy-rules/main/Surge/AI.list) |
 | `Surge/Finance.list` | 金融合集：BofA / 美林 10 条 + PayPal 3 条，共 13 条 | [Finance.list](https://raw.githubusercontent.com/E2ich0/proxy-rules/main/Surge/Finance.list) |
 | `Surge/BankOfAmerica.list` | BofA / 美林专用 10 条，保留原订阅路径，不夹入 PayPal | [BankOfAmerica.list](https://raw.githubusercontent.com/E2ich0/proxy-rules/main/Surge/BankOfAmerica.list) |
@@ -73,3 +74,13 @@ RULE-SET,https://raw.githubusercontent.com/E2ich0/proxy-rules/main/Surge/Finance
 更新须检查：DOMAIN / DOMAIN-SUFFIX 格式、唯一条目、BofA 两处一致、合集无意外扩张、规则及完整候选的 Surge 原生语法。静态检查通过不等于手机已加载或业务可用。仓库更新也不会改写用户主配置或选择的出口。
 
 语法依据：[Surge 规则集合](https://manual.nssurge.com/rules/ruleset.html)、[域名规则](https://manual.nssurge.com/rules/domain.html)、[手动选择组](https://manual.nssurge.com/policy-groups/select.html)。
+
+## Apple Intelligence 与 Siri
+
+依照 [Apple 网络文档](https://support.apple.com/en-us/101555) 手动维护，不并入 AI.list。示例（替换为已有策略名，置于通用 Apple、SYSTEM、Global 与直连规则之前）：
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/E2ich0/proxy-rules/main/Surge/AppleIntelligence.list,策略名,extended-matching
+```
+
+包含听写、Spotlight 和 Safari 等共享搜索流量；smoot.apple.com 后缀含根域。云端中继需注意 TCP/UDP 443。不是地区解锁或功能可用性保证。

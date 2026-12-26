@@ -1,0 +1,9 @@
+# Apple Intelligence + Siri | https://support.apple.com/en-us/101555
+# Private Cloud Compute and extensions
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,cp4.cloudflare.com
+DOMAIN,apple-relay.apple.com
+# Shared with dictation, Spotlight and other Apple search clients
+DOMAIN,guzzoni.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
